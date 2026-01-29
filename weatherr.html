@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Weather App</title>
+    
+</head>
+<body>
+
+<div class="weather-box">
+    <h2>Weather App </h2>
+    <input type="text" id="city" placeholder="Enter city name">
+    <button onclick="getWeather()">Get Temperature</button>
+    <p id="result"></p>
+</div>
+
+<script> 
+
+    function getWeather() {
+        const city = document.getElementById("city").value;
+        const result = document.getElementById("result");
+
+        if (city === "") {
+            result.innerText = "Please enter a city name";
+            return;
+        }
+
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m,wind_speed_10m&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m `;
+
+        fetch(url)
+            .then(response => response.json())
+            .then(data => {
+                if (data.cod === 200) {
+                    result.innerText = `Temperature in ${city}: ${data.main.temp} °C`;
+                } else {
+                    result.innerText = "City not found ❌";
+                }
+            })
+            .catch(() => {
+                result.innerText = "Error fetching data";
+            });
+    }
+</script>
+
+</body>
+</html>
